@@ -1,5 +1,13 @@
 # @kubed/code-editor
 
+## 0.3.0-alpha.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @kubed/hooks@0.3.0-alpha.4
+  - @kubed/icons@0.3.0-alpha.4
+
 ## 0.3.0-alpha.3
 
 ### Patch Changes

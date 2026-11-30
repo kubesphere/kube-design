@@ -1,5 +1,17 @@
 # @kubed/components
 
+## 0.3.0-alpha.4
+
+### Patch Changes
+
+- [#460](https://github.com/kubesphere/kube-design/pull/460) [`8903940`](https://github.com/kubesphere/kube-design/commit/89039405526a3b4a169838fd8db7a96691a902d9) Thanks [@yazhouio](https://github.com/yazhouio)! - Render the `DataTable` empty state inside the table's scroll container, as a row
+  that spans every column and stays within the visible width. A wide table without
+  rows now shows its horizontal scrollbar below the empty state instead of between
+  the header and the empty state, and its header can still be scrolled.
+- Updated dependencies []:
+  - @kubed/hooks@0.3.0-alpha.4
+  - @kubed/icons@0.3.0-alpha.4
+
 ## 0.3.0-alpha.3
 
 ### Patch Changes
