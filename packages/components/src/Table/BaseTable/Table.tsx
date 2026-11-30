@@ -120,8 +120,12 @@ export const Table = React.forwardRef<HTMLTableElement, React.PropsWithChildren<
 
       const wrapper = wrapperRef.current;
       if (wrapper) {
+        // The visible content width: sticky content stops at the wrapper's padding.
         const updateViewportWidth = () => {
-          wrapper.style.setProperty(TABLE_VIEWPORT_WIDTH_VAR, `${wrapper.clientWidth}px`);
+          const { paddingLeft, paddingRight } = window.getComputedStyle(wrapper);
+          const width =
+            wrapper.clientWidth - (parseFloat(paddingLeft) || 0) - (parseFloat(paddingRight) || 0);
+          wrapper.style.setProperty(TABLE_VIEWPORT_WIDTH_VAR, `${Math.max(width, 0)}px`);
         };
         updateViewportWidth();
         throttledHandleScroll();

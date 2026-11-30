@@ -8,11 +8,13 @@ import { getDefaultTrProps } from './utils';
 import { Skeleton } from '../../Skeleton/Skeleton';
 
 // The empty state stays in the visible part of a table that scrolls horizontally,
-// so the scrollbar sits below it and the header can still be scrolled.
+// so the scrollbar sits below it and the header can still be scrolled. The measured
+// width only caps the cell's width, so it never sets a minimum width for the table.
 const EmptyViewport = styled.div`
   position: sticky;
   left: 0;
-  width: var(${TABLE_VIEWPORT_WIDTH_VAR}, 100%);
+  width: 100%;
+  max-width: var(${TABLE_VIEWPORT_WIDTH_VAR}, 100%);
 `;
 
 interface BaseDataTableProps<T> {
