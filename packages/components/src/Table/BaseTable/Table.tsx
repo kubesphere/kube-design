@@ -2,7 +2,7 @@ import cx from 'classnames';
 import { throttle } from 'lodash';
 import * as React from 'react';
 import styled, { css } from 'styled-components';
-import { TableContext } from './context';
+import { TABLE_VIEWPORT_WIDTH_VAR, TableContext } from './context';
 
 const TableRoot = styled('table')<{
   $stickyHeader?: boolean;
@@ -120,10 +120,17 @@ export const Table = React.forwardRef<HTMLTableElement, React.PropsWithChildren<
 
       const wrapper = wrapperRef.current;
       if (wrapper) {
+        const updateViewportWidth = () => {
+          wrapper.style.setProperty(TABLE_VIEWPORT_WIDTH_VAR, `${wrapper.clientWidth}px`);
+        };
+        updateViewportWidth();
         throttledHandleScroll();
         wrapper.addEventListener('scroll', throttledHandleScroll);
 
-        const resizeObserver = new ResizeObserver(throttledHandleScroll);
+        const resizeObserver = new ResizeObserver(() => {
+          updateViewportWidth();
+          throttledHandleScroll();
+        });
         resizeObserver.observe(wrapper);
 
         return () => {

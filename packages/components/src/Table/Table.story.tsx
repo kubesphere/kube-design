@@ -561,6 +561,36 @@ export const BaseDataTable = () => {
   return <DataTable.DataTable table={table} />;
 };
 
+const wideColumns = Array.from({ length: 14 }, (_, index) => ({
+  id: `metric-${index}`,
+  header: `Metric column ${index + 1} (%)`,
+}));
+
+/** A wide table without rows keeps its scrollbar below the empty state. */
+export const DataTableEmptyWithHorizontalScroll = () => {
+  const table = useReactTable<Record<string, never>>({
+    data: [],
+    columns: wideColumns,
+    getCoreRowModel: getCoreRowModel(),
+    meta: {
+      tableName: 'empty-horizontal-scroll',
+      enable: { toolbar: true, pagination: true },
+      getProps: {
+        table: () => ({
+          wrapperStyle: { overflowX: 'auto' },
+          style: { whiteSpace: 'nowrap' },
+        }),
+        empty: () => ({ title: 'No data' }),
+      },
+    },
+  });
+  return (
+    <div style={{ maxWidth: 900 }}>
+      <DataTable.DataTable table={table} />
+    </div>
+  );
+};
+
 export const DataTableWithRemoteData = () => {
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
