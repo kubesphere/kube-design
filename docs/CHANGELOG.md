@@ -1,5 +1,14 @@
 # kubed-documents
 
+## 0.3.0-alpha.4
+
+### Patch Changes
+
+- Updated dependencies [[`8903940`](https://github.com/kubesphere/kube-design/commit/89039405526a3b4a169838fd8db7a96691a902d9)]:
+  - @kubed/components@0.3.0-alpha.4
+  - @kubed/hooks@0.3.0-alpha.4
+  - @kubed/icons@0.3.0-alpha.4
+
 ## 0.3.0-alpha.3
 
 ### Patch Changes
