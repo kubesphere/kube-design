@@ -2,7 +2,7 @@ import cx from 'classnames';
 import { throttle } from 'lodash';
 import * as React from 'react';
 import styled, { css } from 'styled-components';
-import { TableContext } from './context';
+import { TABLE_VIEWPORT_WIDTH_VAR, TableContext } from './context';
 
 const TableRoot = styled('table')<{
   $stickyHeader?: boolean;
@@ -120,10 +120,21 @@ export const Table = React.forwardRef<HTMLTableElement, React.PropsWithChildren<
 
       const wrapper = wrapperRef.current;
       if (wrapper) {
+        // The visible content width: sticky content stops at the wrapper's padding.
+        const updateViewportWidth = () => {
+          const { paddingLeft, paddingRight } = window.getComputedStyle(wrapper);
+          const width =
+            wrapper.clientWidth - (parseFloat(paddingLeft) || 0) - (parseFloat(paddingRight) || 0);
+          wrapper.style.setProperty(TABLE_VIEWPORT_WIDTH_VAR, `${Math.max(width, 0)}px`);
+        };
+        updateViewportWidth();
         throttledHandleScroll();
         wrapper.addEventListener('scroll', throttledHandleScroll);
 
-        const resizeObserver = new ResizeObserver(throttledHandleScroll);
+        const resizeObserver = new ResizeObserver(() => {
+          updateViewportWidth();
+          throttledHandleScroll();
+        });
         resizeObserver.observe(wrapper);
 
         return () => {

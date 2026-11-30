@@ -14,3 +14,9 @@ export const TableLvContext = React.createContext<{
 }>({});
 
 export const useTableLvContext = () => React.useContext(TableLvContext);
+
+/**
+ * CSS variable on the table wrapper holding its visible width, for content that
+ * must stay in view while the table scrolls horizontally.
+ */
+export const TABLE_VIEWPORT_WIDTH_VAR = '--kube-table-viewport-width';
