@@ -1,5 +1,7 @@
 # @kubed/hooks
 
+## 0.2.38
+
 ## 0.2.37
 
 ### Patch Changes
