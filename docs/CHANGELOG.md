@@ -1,5 +1,14 @@
 # kubed-documents
 
+## 0.2.38
+
+### Patch Changes
+
+- Updated dependencies [[`c101868`](https://github.com/kubesphere/kube-design/commit/c101868cfe304c8972b6c916f0614db5dce5dbe7)]:
+  - @kubed/components@0.2.38
+  - @kubed/hooks@0.2.38
+  - @kubed/icons@0.2.38
+
 ## 0.2.37
 
 ### Patch Changes
