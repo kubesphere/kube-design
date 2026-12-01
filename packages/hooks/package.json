@@ -1,6 +1,6 @@
 {
   "name": "@kubed/hooks",
-  "version": "1.0.0-alpha.5",
+  "version": "0.3.0-alpha.5",
   "homepage": "https://github.com/kubesphere/kube-design",
   "repository": {
     "type": "git",

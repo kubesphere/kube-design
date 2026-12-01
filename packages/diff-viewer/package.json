@@ -1,6 +1,6 @@
 {
   "name": "@kubed/diff-viewer",
-  "version": "1.0.0-alpha.5",
+  "version": "0.3.0-alpha.5",
   "homepage": "https://github.com/kubesphere/kube-design",
   "repository": {
     "type": "git",
@@ -24,8 +24,8 @@
     "styled-components": "^5.3.0"
   },
   "peerDependencies": {
-    "@kubed/hooks": "1.0.0-alpha.5",
-    "@kubed/icons": "1.0.0-alpha.5",
+    "@kubed/hooks": "0.3.0-alpha.5",
+    "@kubed/icons": "0.3.0-alpha.5",
     "react": ">=19.0.0 <20",
     "react-dom": ">=19.0.0 <20",
     "react-is": ">=19.0.0 <20"
