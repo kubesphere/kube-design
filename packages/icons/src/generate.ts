@@ -3,8 +3,10 @@
  *
  * dist/
  *   index.js, <Icon>.js, createIcon.js   CommonJS (`require` / `main`)
- *   esm/index.js, esm/<Icon>.js, ...     ES modules (`import` / `module`), tree-shakable
- *   index.d.ts, <Icon>.d.ts, createIcon.d.ts
+ *   esm/index.js, esm/<Icon>.js, ...     ES modules (`import` / `module`), tree-shakable;
+ *                                        esm/index.js also default-exports the namespace,
+ *                                        like Node's default import of the CommonJS entry
+ *   *.d.ts, esm/*.d.ts                   declarations for each module format
  *   icons.json                           { [category]: componentName[] }, used by the docs
  */
 import { readdirSync } from 'fs';
@@ -96,6 +98,10 @@ exports.default = createIcon(${args});
 declare const ${componentName}: Icon;
 export default ${componentName};
 `,
+    esmDts: `import type { Icon } from './createIcon.js';
+declare const ${componentName}: Icon;
+export default ${componentName};
+`,
   };
 };
 
@@ -147,13 +153,15 @@ const main = async () => {
     writeFile(path.join(esmDir, 'createIcon.js'), runtime.esm),
     writeFile(path.join(outDir, 'createIcon.js'), runtime.cjs),
     writeFile(path.join(outDir, 'createIcon.d.ts'), runtime.dts),
+    writeFile(path.join(esmDir, 'createIcon.d.ts'), runtime.dts),
   ]);
 
   await Promise.all(
     icons.map(async (icon) => {
-      const { esm, cjs, dts } = await compileIcon(icon);
+      const { esm, cjs, dts, esmDts } = await compileIcon(icon);
       await Promise.all([
         writeFile(path.join(esmDir, `${icon.fileName}.js`), esm),
+        writeFile(path.join(esmDir, `${icon.fileName}.d.ts`), esmDts),
         writeFile(path.join(outDir, `${icon.fileName}.js`), cjs),
         writeFile(path.join(outDir, `${icon.fileName}.d.ts`), dts),
       ]);
@@ -165,12 +173,18 @@ const main = async () => {
     (iconsJson[category] ||= []).push(componentName);
   });
 
-  const esmIndex = icons
-    .map(
-      ({ componentName, fileName }) =>
-        `export { default as ${componentName} } from './${fileName}.js';`
-    )
-    .join('\n');
+  const reexports = icons.map(
+    ({ componentName, fileName }) =>
+      `export { default as ${componentName} } from './${fileName}.js';`
+  );
+  const declarations = icons.map(
+    ({ componentName }) => `export declare const ${componentName}: Icon;`
+  );
+  // `import Icons from '@kubed/icons'` worked when the package was CommonJS only, because Node's
+  // default import of CommonJS is `module.exports`. Keep it by default-exporting the namespace of
+  // a separate module; named imports stay tree-shakable.
+  const esmEntry =
+    "export * from './icons.js';\nimport * as Icons from './icons.js';\nexport default Icons;\n";
   // Lazy getters: requiring the CommonJS entry (SSR, Jest) only loads the icons actually used.
   const cjsIndex = [
     '"use strict";',
@@ -179,17 +193,25 @@ const main = async () => {
       ({ componentName, fileName }) =>
         `Object.defineProperty(exports, "${componentName}", { enumerable: true, get: function () { return require("./${fileName}.js").default; } });`
     ),
-  ].join('\n');
-  const dtsIndex = [
-    "import type { Icon } from './createIcon';",
-    "export type { Icon, IconProps, IconNode } from './createIcon';",
-    ...icons.map(({ componentName }) => `export declare const ${componentName}: Icon;`),
-  ].join('\n');
+  ];
+  const typesHeader = (ext: string) => [
+    `import type { Icon } from './createIcon${ext}';`,
+    `export type { Icon, IconProps, IconNode } from './createIcon${ext}';`,
+  ];
 
   await Promise.all([
-    writeFile(path.join(esmDir, 'index.js'), `${esmIndex}\n`),
-    writeFile(path.join(outDir, 'index.js'), `${cjsIndex}\n`),
-    writeFile(path.join(outDir, 'index.d.ts'), `${dtsIndex}\n`),
+    writeFile(path.join(esmDir, 'icons.js'), `${reexports.join('\n')}\n`),
+    writeFile(
+      path.join(esmDir, 'icons.d.ts'),
+      `${[...typesHeader('.js'), ...declarations].join('\n')}\n`
+    ),
+    writeFile(path.join(esmDir, 'index.js'), esmEntry),
+    writeFile(path.join(esmDir, 'index.d.ts'), esmEntry),
+    writeFile(path.join(outDir, 'index.js'), `${cjsIndex.join('\n')}\n`),
+    writeFile(
+      path.join(outDir, 'index.d.ts'),
+      `${[...typesHeader(''), ...declarations].join('\n')}\n`
+    ),
     writeFile(path.join(outDir, 'icons.json'), JSON.stringify(iconsJson)),
   ]);
 
