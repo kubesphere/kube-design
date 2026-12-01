@@ -14,6 +14,7 @@
   },
   "changesets": [
     "friendly-clouds-measure",
+    "modern-icons-build",
     "quiet-logs-follow",
     "release-alpha-one",
     "sticky-table-empty-state",
