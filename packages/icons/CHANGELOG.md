@@ -1,6 +1,6 @@
 # @kubed/icons
 
-## 1.0.0-alpha.5
+## 0.3.0-alpha.5
 
 ### Minor Changes
 
